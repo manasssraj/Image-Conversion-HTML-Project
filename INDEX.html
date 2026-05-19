@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImgNexa - AI-Powered Image Transformation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7c5dfa;
+            --primary-light: #a78bfa;
+            --secondary: #00d2d3;
+            --accent: #ff9f43;
+            --accent2: #ff6b6b;
+            --dark: #1e272e;
+            --darker: #0f1419;
+            --light: #f8f9fa;
+            --gray: #dfe6e9;
+            --gray-dark: #636e72;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #ff6b6b;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --shadow-dark: 0 10px 30px rgba(0,0,0,0.2);
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient2: linear-gradient(135deg, var(--accent), var(--accent2));
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        .dark-mode {
+            --primary: #a78bfa;
+            --primary-light: #7c5dfa;
+            --secondary: #00d2d3;
+            --accent: #ff9f43;
+            --accent2: #ff6b6b;
+            --dark: #f8f9fa;
+            --darker: #f1f2f6;
+            --light: #1e272e;
+            --gray: #2d3436;
+            --gray-dark: #b2bec3;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #ff6b6b;
+            --shadow: 0 10px 30px rgba(0,0,0,0.2);
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(124, 93, 250, 0.05) 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(0, 210, 211, 0.05) 0%, transparent 25%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(248, 249, 250, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(124, 93, 250, 0.1);
+        }
+
+        .dark-mode header {
+            background-color: rgba(30, 39, 46, 0.95);
+            border-bottom: 1px solid rgba(167, 139, 250, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(124, 93, 250, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            color: var(--gray-dark);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: var(--gray);
+            border-radius: 50px;
+            padding: 8px;
+            width: 80px;
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            cursor: pointer;
+            border: 2px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(124, 93, 250, 0.2);
+        }
+
+        .theme-toggle-btn {
+            background-color: var(--primary);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: absolute;
+            left: 8px;
+            transition: var(--transition);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .theme-toggle.active .theme-toggle-btn {
+            left: 44px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 40px 0 30px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--gray-dark);
+            font-weight: 400;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+
+        .upload-section, .result-section {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(124, 93, 250, 0.1);
+        }
+
+        @media (max-width: 576px) {
+            .upload-section, .result-section {
+                padding: 20px;
+            }
+        }
+
+        .dark-mode .upload-section, .dark-mode .result-section {
+            border: 1px solid rgba(167, 139, 250, 0.1);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .section-title i {
+            font-size: 1.4rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-title h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* File Upload */
+        .file-upload-area {
+            border: 3px dashed var(--gray);
+            border-radius: var(--radius-sm);
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+            background-color: rgba(124, 93, 250, 0.02);
+            cursor: pointer;
+        }
+
+        @media (max-width: 576px) {
+            .file-upload-area {
+                min-height: 200px;
+            }
+        }
+
+        .file-upload-area:hover, .file-upload-area.dragover {
+            border-color: var(--primary);
+            background-color: rgba(124, 93, 250, 0.05);
+        }
+
+        .file-upload-area i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        .file-upload-area p {
+            text-align: center;
+            color: var(--gray-dark);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .file-upload-area .file-info {
+            margin-top: 15px;
+            background: rgba(124, 93, 250, 0.1);
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            width: 90%;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* Image Preview */
+        .image-preview {
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .image-preview img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        /* PROMPT SYSTEM - FIXED */
+        .prompt-system {
+            margin: 25px 0;
+        }
+
+        .prompt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .prompt-input-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .prompt-input {
+            width: 100%;
+            padding: 16px 55px 16px 20px;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--gray);
+            background-color: var(--light);
+            color: var(--dark);
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .prompt-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 93, 250, 0.1);
+        }
+
+        .prompt-submit {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .prompt-submit:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 5px 15px rgba(124, 93, 250, 0.4);
+        }
+
+        .prompt-examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .prompt-example {
+            background: rgba(124, 93, 250, 0.1);
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid rgba(124, 93, 250, 0.2);
+            font-weight: 500;
+        }
+
+        .prompt-example:hover {
+            background: rgba(124, 93, 250, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(124, 93, 250, 0.2);
+        }
+
+        /* HISTORY PANEL - NEW */
+        .history-panel {
+            margin-top: 25px;
+            background: var(--gray);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-panel.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .history-header h4 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .history-item {
+            background: var(--light);
+            padding: 12px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+        }
+
+        .history-item:hover {
+            transform: translateX(5px);
+            background: rgba(124, 93, 250, 0.1);
+        }
+
+        .history-text {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .history-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--gray-dark);
+        }
+
+        /* Style Presets */
+        .style-presets {
+            margin: 20px 0;
+        }
+
+        .presets-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 1200px) {
+            .presets-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .presets-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .presets-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .preset-card {
+            background-color: var(--gray);
+            border-radius: var(--radius-sm);
+            padding: 15px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preset-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .preset-card.active {
+            border-color: var(--primary);
+            background-color: rgba(124, 93, 250, 0.1);
+        }
+
+        .preset-card i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .preset-card h4 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        /* Controls */
+        .transformation-controls {
+            margin: 20px 0;
+        }
+
+        .control-item {
+            margin-bottom: 15px;
+        }
+
+        .control-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--gray);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 25px;
+            border-radius: var(--radius-sm);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 576px) {
+            .btn {
+                padding: 12px 20px;
+                font-size: 0.95rem;
+            }
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(124, 93, 250, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(124, 93, 250, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-secondary {
+            background-color: var(--gray);
+            color: var(--dark);
+            border: 2px solid var(--gray-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--dark);
+            color: var(--light);
+            border-color: var(--dark);
+        }
+
+        .btn-accent {
+            background: var(--gradient2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 576px) {
+            .action-buttons {
+                gap: 10px;
+            }
+        }
+
+        /* Result Section */
+        .result-image-container {
+            border: 3px dashed var(--gray);
+            border-radius: var(--radius-sm);
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+            background-color: rgba(0, 210, 211, 0.02);
+        }
+
+        @media (max-width: 576px) {
+            .result-image-container {
+                min-height: 220px;
+            }
+        }
+
+        .result-image-container img {
+            max-width: 100%;
+            max-height: 260px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .result-placeholder {
+            text-align: center;
+            color: var(--gray-dark);
+            padding: 30px;
+        }
+
+        .result-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background-color: var(--gray);
+            border-radius: 10px;
+            height: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-bar {
+            background: var(--gradient);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .spinner {
+            border: 5px solid var(--gray);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: var(--radius-sm);
+            background: var(--gradient);
+            color: white;
+            box-shadow: var(--shadow);
+            z-index: 1001;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            max-width: 350px;
+            animation: slideIn 0.3s ease-out;
+            border-left: 5px solid var(--secondary);
+        }
+
+        @media (max-width: 576px) {
+            .notification {
+                top: 70px;
+                right: 15px;
+                left: 15px;
+                max-width: none;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, var(--danger), #ff8e8e);
+        }
+
+        .notification.warning {
+            background: linear-gradient(135deg, var(--warning), #ffcc80);
+            color: var(--dark);
+        }
+
+        .notification.info {
+            background: linear-gradient(135deg, var(--secondary), #00cec9);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 50px 0 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .dark-mode footer {
+            background-color: var(--darker);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.8rem;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .creators {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .creators span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Transformation Info */
+        .transformation-info {
+            background: rgba(0, 210, 211, 0.1);
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            margin-top: 25px;
+            display: none;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        @media (max-width: 480px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-item h5 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-item p {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--light);
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 10px 15px;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: flex;
+                justify-content: space-around;
+            }
+        }
+
+        .mobile-menu-btn {
+            background: none;
+            border: none;
+            color: var(--gray-dark);
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn.active {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn i {
+            font-size: 1.2rem;
+        }
+
+        /* Compare Modal */
+        .compare-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .compare-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 100%;
+            max-height: 80%;
+        }
+
+        @media (max-width: 768px) {
+            .compare-content {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+
+        .compare-item {
+            text-align: center;
+        }
+
+        .compare-item h4 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .compare-item img {
+            max-width: 100%;
+            max-height: 60vh;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        .close-compare {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">Operation completed successfully!</span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" id="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>ImgNexa</h1>
+                        <div class="logo-tagline">AI Image Transformation</div>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <div class="theme-toggle" id="themeToggle">
+                        <div class="theme-toggle-btn">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Transform Images with AI</h2>
+            <p>Upload any image and transform it using our advanced AI models. From style transfer to creative enhancements, bring your imagination to life.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <div class="section-title">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Upload & Transform</h3>
+                </div>
+                
+                <!-- File Upload -->
+                <div class="file-upload-area" id="fileUploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop your image here or click to browse</p>
+                    <p>Supports JPG, PNG, WebP, GIF (Max 10MB)</p>
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <p><strong>File:</strong> <span id="fileName">example.jpg</span></p>
+                        <p><strong>Size:</strong> <span id="fileSize">2.4 MB</span></p>
+                    </div>
+                </div>
+                
+                <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                
+                <!-- Image Preview -->
+                <div class="image-preview" id="imagePreview">
+                    <img id="previewImage" src="" alt="Preview">
+                </div>
+                
+                <!-- PROMPT SYSTEM - FIXED -->
+                <div class="prompt-system">
+                    <div class="prompt-header">
+                        <div class="section-title" style="margin: 0;">
+                            <i class="fas fa-comment-alt"></i>
+                            <h4>AI Command Center</h4>
+                        </div>
+                        <button class="btn btn-accent" id="showHistoryBtn" style="padding: 8px 15px; font-size: 0.9rem;">
+                            <i class="fas fa-history"></i> History
+                        </button>
+                    </div>
+                    
+                    <div class="prompt-input-container">
+                        <input type="text" class="prompt-input" id="promptInput" placeholder="Describe what you want (e.g., 'Make it watercolor', 'Convert to B&W')">
+                        <button class="prompt-submit" id="promptSubmit">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="prompt-examples">
+                        <div class="prompt-example" data-prompt="Make it look like a watercolor painting">Watercolor</div>
+                        <div class="prompt-example" data-prompt="Convert to black and white">B&W</div>
+                        <div class="prompt-example" data-prompt="Apply vintage photo effect">Vintage</div>
+                        <div class="prompt-example" data-prompt="Make it look like a cartoon">Cartoon</div>
+                        <div class="prompt-example" data-prompt="Add dramatic lighting">Dramatic</div>
+                        <div class="prompt-example" data-prompt="Make it look like an oil painting">Oil Painting</div>
+                    </div>
+                    
+                    <!-- HISTORY PANEL -->
+                    <div class="history-panel" id="historyPanel">
+                        <div class="history-header">
+                            <h4><i class="fas fa-history"></i> Prompt History</h4>
+                            <button class="btn btn-secondary" id="clearHistoryBtn" style="padding: 6px 12px; font-size: 0.8rem;">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                        </div>
+                        <div class="history-list" id="historyList">
+                            <!-- History items will be added here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Style Presets -->
+                <div class="style-presets">
+                    <div class="section-title" style="margin-bottom: 15px;">
+                        <i class="fas fa-palette"></i>
+                        <h4>Style Presets</h4>
+                    </div>
+                    
+                    <div class="presets-grid" id="presetsGrid">
+                        <div class="preset-card" data-preset="watercolor">
+                            <i class="fas fa-paint-brush"></i>
+                            <h4>Watercolor</h4>
+                            <p>Soft painting effect</p>
+                        </div>
+                        <div class="preset-card" data-preset="sketch">
+                            <i class="fas fa-pencil-alt"></i>
+                            <h4>Sketch</h4>
+                            <p>Pencil drawing</p>
+                        </div>
+                        <div class="preset-card" data-preset="cartoon">
+                            <i class="fas fa-smile"></i>
+                            <h4>Cartoon</h4>
+                            <p>Animated style</p>
+                        </div>
+                        <div class="preset-card" data-preset="cyberpunk">
+                            <i class="fas fa-city"></i>
+                            <h4>Cyberpunk</h4>
+                            <p>Neon futuristic</p>
+                        </div>
+                        <div class="preset-card" data-preset="vintage">
+                            <i class="fas fa-camera-retro"></i>
+                            <h4>Vintage</h4>
+                            <p>Old photo effect</p>
+                        </div>
+                        <div class="preset-card" data-preset="oil">
+                            <i class="fas fa-palette"></i>
+                            <h4>Oil Painting</h4>
+                            <p>Thick brush strokes</p>
+                        </div>
+                        <div class="preset-card active" data-preset="enhance">
+                            <i class="fas fa-magic"></i>
+                            <h4>Enhance</h4>
+                            <p>Improve quality</p>
+                        </div>
+                        <div class="preset-card" data-preset="grayscale">
+                            <i class="fas fa-moon"></i>
+                            <h4>Grayscale</h4>
+                            <p>Black & white</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Controls -->
+                <div class="transformation-controls">
+                    <div class="control-item">
+                        <div class="control-label">
+                            <span>Effect Intensity</span>
+                            <span id="intensityValue">50%</span>
+                        </div>
+                        <input type="range" class="slider" id="intensitySlider" min="0" max="100" value="50">
+                    </div>
+                    
+                    <div class="control-item">
+                        <div class="control-label">
+                            <span>Brightness</span>
+                            <span id="brightnessValue">100%</span>
+                        </div>
+                        <input type="range" class="slider" id="brightnessSlider" min="0" max="200" value="100">
+                    </div>
+                    
+                    <div class="control-item">
+                        <div class="control-label">
+                            <span>Contrast</span>
+                            <span id="contrastValue">100%</span>
+                        </div>
+                        <input type="range" class="slider" id="contrastSlider" min="0" max="200" value="100">
+                    </div>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                
+                <!-- Loading Spinner -->
+                <div class="loading-spinner" id="loadingSpinner">
+                    <div class="spinner"></div>
+                    <p>Processing your image with AI...</p>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="transformBtn">
+                        <i class="fas fa-sync-alt"></i> Transform
+                    </button>
+                    <button class="btn btn-secondary" id="resetBtn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                    <button class="btn btn-accent" id="randomBtn">
+                        <i class="fas fa-dice"></i> Random
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Result Section -->
+            <div class="result-section">
+                <div class="section-title">
+                    <i class="fas fa-image"></i>
+                    <h3>Transformed Result</h3>
+                </div>
+                
+                <!-- Result Image -->
+                <div class="result-image-container" id="resultContainer">
+                    <div class="result-placeholder" id="resultPlaceholder">
+                        <i class="fas fa-image"></i>
+                        <p>Your transformed image will appear here</p>
+                        <p>Upload an image and apply transformations</p>
+                    </div>
+                    <img id="resultImage" style="display: none;">
+                </div>
+                
+                <!-- Transformation Info -->
+                <div class="transformation-info" id="transformationInfo">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <h5><i class="fas fa-robot"></i> AI Model</h5>
+                            <p id="modelUsed">NeuralStyle V3</p>
+                        </div>
+                        <div class="info-item">
+                            <h5><i class="fas fa-clock"></i> Time</h5>
+                            <p id="processingTime">1.8s</p>
+                        </div>
+                        <div class="info-item">
+                            <h5><i class="fas fa-magic"></i> Effect</h5>
+                            <p id="effectApplied">Enhance</p>
+                        </div>
+                        <div class="info-item">
+                            <h5><i class="fas fa-sliders-h"></i> Intensity</h5>
+                            <p id="effectIntensity">Medium</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="downloadBtn" disabled>
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                    <button class="btn btn-secondary" id="shareBtn" disabled>
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                    <button class="btn btn-accent" id="compareBtn">
+                        <i class="fas fa-exchange-alt"></i> Compare
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compare Modal -->
+    <div class="compare-modal" id="compareModal">
+        <div class="compare-content">
+            <div class="compare-item">
+                <h4>Original</h4>
+                <img id="compareOriginal" src="" alt="Original">
+            </div>
+            <div class="compare-item">
+                <h4>Transformed</h4>
+                <img id="compareTransformed" src="" alt="Transformed">
+            </div>
+        </div>
+        <button class="close-compare" id="closeCompare">
+            Close Comparison
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <button class="mobile-menu-btn active" data-section="upload">
+            <i class="fas fa-upload"></i>
+            <span>Upload</span>
+        </button>
+        <button class="mobile-menu-btn" data-section="transform">
+            <i class="fas fa-magic"></i>
+            <span>Transform</span>
+        </button>
+        <button class="mobile-menu-btn" data-section="result">
+            <i class="fas fa-image"></i>
+            <span>Result</span>
+        </button>
+        <button class="mobile-menu-btn" data-section="settings">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>ImgNexa</h3>
+                </div>
+                <p style="text-align: center; max-width: 700px; color: var(--gray-dark); font-size: 1rem;">
+                    Transform your images with cutting-edge AI technology. Just upload, describe, and watch the magic happen.
+                </p>
+                <div class="creators">
+                    <span>ImgNexa by Manas and Sourabh</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const imageInput = document.getElementById('imageInput');
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImage = document.getElementById('previewImage');
+        const resultContainer = document.getElementById('resultContainer');
+        const resultPlaceholder = document.getElementById('resultPlaceholder');
+        const resultImage = document.getElementById('resultImage');
+        const promptInput = document.getElementById('promptInput');
+        const promptSubmit = document.getElementById('promptSubmit');
+        const promptExamples = document.querySelectorAll('.prompt-example');
+        const presetCards = document.querySelectorAll('.preset-card');
+        const intensitySlider = document.getElementById('intensitySlider');
+        const intensityValue = document.getElementById('intensityValue');
+        const brightnessSlider = document.getElementById('brightnessSlider');
+        const brightnessValue = document.getElementById('brightnessValue');
+        const contrastSlider = document.getElementById('contrastSlider');
+        const contrastValue = document.getElementById('contrastValue');
+        const transformBtn = document.getElementById('transformBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const randomBtn = document.getElementById('randomBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const shareBtn = document.getElementById('shareBtn');
+        const compareBtn = document.getElementById('compareBtn');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notification-text');
+        const transformationInfo = document.getElementById('transformationInfo');
+        const modelUsed = document.getElementById('modelUsed');
+        const processingTime = document.getElementById('processingTime');
+        const effectApplied = document.getElementById('effectApplied');
+        const effectIntensity = document.getElementById('effectIntensity');
+        const compareModal = document.getElementById('compareModal');
+        const compareOriginal = document.getElementById('compareOriginal');
+        const compareTransformed = document.getElementById('compareTransformed');
+        const closeCompare = document.getElementById('closeCompare');
+        const mobileMenuBtns = document.querySelectorAll('.mobile-menu-btn');
+        const showHistoryBtn = document.getElementById('showHistoryBtn');
+        const historyPanel = document.getElementById('historyPanel');
+        const historyList = document.getElementById('historyList');
+        const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+        // State Variables
+        let originalImage = null;
+        let originalImageUrl = null;
+        let currentTransformation = null;
+        let currentPreset = 'enhance';
+        let isProcessing = false;
+        let isDarkMode = false;
+        let promptHistory = JSON.parse(localStorage.getItem('imgnexaPromptHistory')) || [];
+
+        // AI Models and Effects
+        const aiModels = [
+            "NeuralStyle V3",
+            "DeepArt AI",
+            "GAN Painter",
+            "StyleTransfer Pro",
+            "Artistic Vision",
+            "Pixel Perfect AI"
+        ];
+
+        const effects = {
+            'watercolor': { name: "Watercolor Painting", intensity: 60 },
+            'sketch': { name: "Sketch Drawing", intensity: 80 },
+            'cartoon': { name: "Cartoon Style", intensity: 75 },
+            'cyberpunk': { name: "Cyberpunk", intensity: 85 },
+            'vintage': { name: "Vintage Photo", intensity: 65 },
+            'oil': { name: "Oil Painting", intensity: 70 },
+            'enhance': { name: "Enhanced", intensity: 50 },
+            'grayscale': { name: "Grayscale", intensity: 100 }
+        };
+
+        // Random prompts
+        const randomPrompts = [
+            "Make it look like a watercolor painting",
+            "Convert to black and white",
+            "Apply vintage photo effect",
+            "Make it look like a cartoon",
+            "Add dramatic lighting",
+            "Make it look like an oil painting",
+            "Apply cyberpunk style",
+            "Transform into sketch drawing"
+        ];
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notificationText.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Update history display
+        function updateHistoryDisplay() {
+            historyList.innerHTML = '';
+            
+            if (promptHistory.length === 0) {
+                historyList.innerHTML = '<div style="text-align: center; color: var(--gray-dark); padding: 20px;">No history yet. Try some prompts!</div>';
+                return;
+            }
+            
+            // Show latest 10 items
+            const recentHistory = promptHistory.slice(-10).reverse();
+            
+            recentHistory.forEach((item, index) => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                historyItem.innerHTML = `
+                    <div class="history-text">${item.prompt}</div>
+                    <div class="history-meta">
+                        <span>${item.preset || 'Custom'}</span>
+                        <span>${item.timestamp}</span>
+                    </div>
+                `;
+                
+                historyItem.addEventListener('click', () => {
+                    // Apply this history item
+                    promptInput.value = item.prompt;
+                    
+                    // If there's a preset in history, activate it
+                    if (item.preset && effects[item.preset]) {
+                        presetCards.forEach(card => card.classList.remove('active'));
+                        const presetCard = document.querySelector(`[data-preset="${item.preset}"]`);
+                        if (presetCard) {
+                            presetCard.classList.add('active');
+                            currentPreset = item.preset;
+                            
+                            // Update intensity slider
+                            const presetIntensity = effects[item.preset].intensity;
+                            intensitySlider.value = presetIntensity;
+                            intensityValue.textContent = `${presetIntensity}%`;
+                        }
+                    }
+                    
+                    showNotification(`Prompt loaded from history: "${item.prompt.substring(0, 30)}..."`, 'info');
+                });
+                
+                historyList.appendChild(historyItem);
+            });
+        }
+
+        // Add to history
+        function addToHistory(prompt, preset = null) {
+            const historyItem = {
+                prompt: prompt,
+                preset: preset,
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+            
+            promptHistory.push(historyItem);
+            
+            // Keep only last 50 items
+            if (promptHistory.length > 50) {
+                promptHistory = promptHistory.slice(-50);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('imgnexaPromptHistory', JSON.stringify(promptHistory));
+            
+            // Update display
+            updateHistoryDisplay();
+        }
+
+        // Initialize
+        updateHistoryDisplay();
+
+        // Theme toggle
+        themeToggle.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            themeToggle.classList.toggle('active', isDarkMode);
+            
+            const themeIcon = themeToggle.querySelector('.theme-toggle-btn i');
+            themeIcon.className = isDarkMode ? 'fas fa-moon' : 'fas fa-sun';
+            
+            localStorage.setItem('imgnexa-theme', isDarkMode ? 'dark' : 'light');
+            
+            showNotification(`Switched to ${isDarkMode ? 'dark' : 'light'} mode`, 'success');
+        });
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('imgnexa-theme');
+        if (savedTheme === 'dark') {
+            isDarkMode = true;
+            document.body.classList.add('dark-mode');
+            themeToggle.classList.add('active');
+            const themeIcon = themeToggle.querySelector('.theme-toggle-btn i');
+            themeIcon.className = 'fas fa-moon';
+        }
+
+        // File upload handling
+        fileUploadArea.addEventListener('click', () => {
+            imageInput.click();
+        });
+
+        imageInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleImageUpload(e.target.files[0]);
+            }
+        });
+
+        // Drag and drop
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.add('dragover');
+        });
+
+        fileUploadArea.addEventListener('dragleave', () => {
+            fileUploadArea.classList.remove('dragover');
+        });
+
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.remove('dragover');
+            
+            if (e.dataTransfer.files.length) {
+                handleImageUpload(e.dataTransfer.files[0]);
+            }
+        });
+
+        function handleImageUpload(file) {
+            // Validate file
+            if (!file.type.match('image.*')) {
+                showNotification('Please upload an image file (JPG, PNG, WebP, GIF)', 'error');
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                showNotification('Image size should be less than 10MB', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    // Store original image
+                    originalImage = img;
+                    originalImageUrl = e.target.result;
+                    
+                    // Show preview
+                    previewImage.src = originalImageUrl;
+                    imagePreview.style.display = 'block';
+                    
+                    // Show file info
+                    fileInfo.style.display = 'block';
+                    fileName.textContent = file.name;
+                    fileSize.textContent = formatFileSize(file.size);
+                    
+                    // Enable transform button
+                    transformBtn.disabled = false;
+                    
+                    showNotification('Image uploaded successfully!', 'success');
+                };
+                img.src = e.target.result;
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' bytes';
+            else if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+            else return (bytes / 1048576).toFixed(1) + ' MB';
+        }
+
+        // Slider updates
+        intensitySlider.addEventListener('input', function() {
+            intensityValue.textContent = `${this.value}%`;
+        });
+
+        brightnessSlider.addEventListener('input', function() {
+            brightnessValue.textContent = `${this.value}%`;
+        });
+
+        contrastSlider.addEventListener('input', function() {
+            contrastValue.textContent = `${this.value}%`;
+        });
+
+        // Prompt examples - NOW WORKING
+        promptExamples.forEach(example => {
+            example.addEventListener('click', function() {
+                const prompt = this.getAttribute('data-prompt');
+                promptInput.value = prompt;
+                showNotification(`Prompt applied: "${prompt}"`, 'info');
+            });
+        });
+
+        // Preset selection
+        presetCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const preset = this.getAttribute('data-preset');
+                
+                // Update active card
+                presetCards.forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                currentPreset = preset;
+                
+                // Update prompt input
+                const presetName = effects[preset]?.name || 'Enhance';
+                const promptText = `Apply ${presetName.toLowerCase()} effect`;
+                promptInput.value = promptText;
+                
+                // Update intensity slider based on preset
+                const presetIntensity = effects[preset]?.intensity || 50;
+                intensitySlider.value = presetIntensity;
+                intensityValue.textContent = `${presetIntensity}%`;
+                
+                showNotification(`${presetName} preset selected`, 'success');
+            });
+        });
+
+        // PROMPT SUBMISSION - NOW WORKING
+        promptSubmit.addEventListener('click', () => {
+            if (!originalImage) {
+                showNotification('Please upload an image first', 'error');
+                return;
+            }
+
+            const prompt = promptInput.value.trim();
+            if (!prompt) {
+                showNotification('Please enter a prompt', 'error');
+                return;
+            }
+
+            // Add to history
+            addToHistory(prompt, currentPreset);
+            
+            // Process the transformation
+            processTransformation(prompt);
+        });
+
+        promptInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                promptSubmit.click();
+            }
+        });
+
+        // Transform button
+        transformBtn.addEventListener('click', () => {
+            if (!originalImage) {
+                showNotification('Please upload an image first', 'error');
+                return;
+            }
+
+            const prompt = promptInput.value.trim() || `Apply ${effects[currentPreset].name} effect`;
+            
+            // Add to history
+            addToHistory(prompt, currentPreset);
+            
+            processTransformation(prompt);
+        });
+
+        // Random button
+        randomBtn.addEventListener('click', () => {
+            if (!originalImage) {
+                showNotification('Please upload an image first', 'error');
+                return;
+            }
+
+            // Select random preset
+            const presets = Array.from(presetCards);
+            const randomCard = presets[Math.floor(Math.random() * presets.length)];
+            const randomPreset = randomCard.getAttribute('data-preset');
+            
+            // Activate random preset
+            presetCards.forEach(c => c.classList.remove('active'));
+            randomCard.classList.add('active');
+            currentPreset = randomPreset;
+            
+            // Update prompt and sliders
+            const presetName = effects[randomPreset]?.name || 'Enhance';
+            const randomPrompt = `Apply ${presetName.toLowerCase()} effect`;
+            promptInput.value = randomPrompt;
+            
+            const presetIntensity = effects[randomPreset]?.intensity || 50;
+            intensitySlider.value = presetIntensity;
+            intensityValue.textContent = `${presetIntensity}%`;
+            
+            // Add to history
+            addToHistory(randomPrompt, randomPreset);
+            
+            // Process transformation
+            processTransformation(randomPrompt);
+            
+            showNotification('Random style applied!', 'success');
+        });
+
+        // History panel toggle
+        showHistoryBtn.addEventListener('click', () => {
+            historyPanel.classList.toggle('active');
+            if (historyPanel.classList.contains('active')) {
+                showHistoryBtn.innerHTML = '<i class="fas fa-times"></i> Close';
+                updateHistoryDisplay();
+            } else {
+                showHistoryBtn.innerHTML = '<i class="fas fa-history"></i> History';
+            }
+        });
+
+        // Clear history
+        clearHistoryBtn.addEventListener('click', () => {
+            promptHistory = [];
+            localStorage.setItem('imgnexaPromptHistory', JSON.stringify([]));
+            updateHistoryDisplay();
+            showNotification('History cleared', 'info');
+        });
+
+        // Process transformation
+        function processTransformation(prompt) {
+            if (isProcessing) return;
+            
+            isProcessing = true;
+            transformBtn.disabled = true;
+            randomBtn.disabled = true;
+            
+            // Show loading
+            loadingSpinner.style.display = 'block';
+            progressContainer.style.display = 'block';
+            
+            // Start progress animation
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += 2;
+                progressBar.style.width = `${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    
+                    // Apply transformation
+                    applyImageTransformation(prompt);
+                    
+                    // Hide loading
+                    setTimeout(() => {
+                        loadingSpinner.style.display = 'none';
+                        progressContainer.style.display = 'none';
+                        progressBar.style.width = '0%';
+                        transformBtn.disabled = false;
+                        randomBtn.disabled = false;
+                        isProcessing = false;
+                    }, 500);
+                }
+            }, 50);
+        }
+
+        // Apply image transformation
+        function applyImageTransformation(prompt) {
+            if (!originalImage) return;
+            
+            const startTime = Date.now();
+            
+            // Create canvas for transformation
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas dimensions
+            canvas.width = Math.min(originalImage.width, 1200);
+            canvas.height = Math.min(originalImage.height, 1200);
+            
+            // Draw original image
+            ctx.drawImage(originalImage, 0, 0, canvas.width, canvas.height);
+            
+            // Get image data
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imageData.data;
+            
+            // Get transformation parameters
+            const intensity = parseInt(intensitySlider.value) / 100;
+            const brightness = parseInt(brightnessSlider.value) / 100;
+            const contrast = parseInt(contrastSlider.value) / 100;
+            
+            // Apply preset-specific effect
+            applyEffect(data, canvas.width, canvas.height, currentPreset, intensity);
+            
+            // Apply brightness and contrast
+            applyBrightnessContrast(data, brightness, contrast);
+            
+            // Put transformed data back
+            ctx.putImageData(imageData, 0, 0);
+            
+            // Get result as data URL
+            const resultUrl = canvas.toDataURL('image/png');
+            
+            // Display result
+            resultImage.src = resultUrl;
+            resultImage.style.display = 'block';
+            resultPlaceholder.style.display = 'none';
+            
+            // Enable download and share buttons
+            downloadBtn.disabled = false;
+            shareBtn.disabled = false;
+            
+            // Store current transformation
+            currentTransformation = {
+                url: resultUrl,
+                prompt: prompt,
+                preset: currentPreset,
+                effect: effects[currentPreset]?.name || 'Enhance',
+                model: aiModels[Math.floor(Math.random() * aiModels.length)]
+            };
+            
+            // Show transformation info
+            const endTime = Date.now();
+            const processingTimeMs = endTime - startTime;
+            
+            modelUsed.textContent = currentTransformation.model;
+            processingTime.textContent = `${(processingTimeMs / 1000).toFixed(1)}s`;
+            effectApplied.textContent = currentTransformation.effect;
+            effectIntensity.textContent = getIntensityLevel(intensity);
+            transformationInfo.style.display = 'block';
+            
+            showNotification(`Transformation applied: ${currentTransformation.effect}`, 'success');
+        }
+
+        // Apply effect based on preset
+        function applyEffect(data, width, height, preset, intensity) {
+            switch(preset) {
+                case 'watercolor':
+                    applyWatercolorEffect(data, width, height, intensity);
+                    break;
+                case 'sketch':
+                    applySketchEffect(data, width, height, intensity);
+                    break;
+                case 'cartoon':
+                    applyCartoonEffect(data, width, height, intensity);
+                    break;
+                case 'cyberpunk':
+                    applyCyberpunkEffect(data, width, height, intensity);
+                    break;
+                case 'vintage':
+                    applyVintageEffect(data, width, height, intensity);
+                    break;
+                case 'oil':
+                    applyOilEffect(data, width, height, intensity);
+                    break;
+                case 'grayscale':
+                    applyGrayscaleEffect(data);
+                    break;
+                default:
+                    applyEnhanceEffect(data, width, height, intensity);
+            }
+        }
+
+        // Effect implementations
+        function applyWatercolorEffect(data, width, height, intensity) {
+            const tempData = new Uint8ClampedArray(data);
+            const radius = Math.floor(2 + intensity * 3);
+            
+            for (let y = radius; y < height - radius; y++) {
+                for (let x = radius; x < width - radius; x++) {
+                    for (let c = 0; c < 3; c++) {
+                        let sum = 0;
+                        let count = 0;
+                        
+                        for (let dy = -radius; dy <= radius; dy++) {
+                            for (let dx = -radius; dx <= radius; dx++) {
+                                const idx = ((y + dy) * width + (x + dx)) * 4 + c;
+                                sum += tempData[idx];
+                                count++;
+                            }
+                        }
+                        
+                        const idx = (y * width + x) * 4 + c;
+                        data[idx] = tempData[idx] * (1 - intensity * 0.7) + (sum / count) * (intensity * 0.7);
+                    }
+                }
+            }
+            
+            // Increase saturation
+            for (let i = 0; i < data.length; i += 4) {
+                data[i] = Math.min(255, data[i] * (1 + intensity * 0.2));
+                data[i + 1] = Math.min(255, data[i + 1] * (1 + intensity * 0.2));
+                data[i + 2] = Math.min(255, data[i + 2] * (1 + intensity * 0.2));
+            }
+        }
+
+        function applySketchEffect(data, width, height, intensity) {
+            const tempData = new Uint8ClampedArray(data);
+            
+            for (let y = 1; y < height - 1; y++) {
+                for (let x = 1; x < width - 1; x++) {
+                    // Edge detection
+                    let edge = 0;
+                    for (let c = 0; c < 3; c++) {
+                        const idx = (y * width + x) * 4 + c;
+                        const idxTop = ((y - 1) * width + x) * 4 + c;
+                        const idxBottom = ((y + 1) * width + x) * 4 + c;
+                        const idxLeft = (y * width + (x - 1)) * 4 + c;
+                        const idxRight = (y * width + (x + 1)) * 4 + c;
+                        
+                        const gradient = Math.abs(tempData[idxTop] - tempData[idxBottom]) + 
+                                        Math.abs(tempData[idxLeft] - tempData[idxRight]);
+                        
+                        edge += gradient;
+                    }
+                    
+                    edge = Math.min(255, edge / 3 * intensity * 3);
+                    const sketchValue = 255 - edge;
+                    
+                    const idx = (y * width + x) * 4;
+                    data[idx] = sketchValue;
+                    data[idx + 1] = sketchValue;
+                    data[idx + 2] = sketchValue;
+                }
+            }
+        }
+
+        function applyCartoonEffect(data, width, height, intensity) {
+            // First apply edge detection
+            applySketchEffect(data, width, height, intensity * 0.5);
+            
+            // Reduce color palette
+            const paletteSize = Math.max(4, Math.floor(16 * (1 - intensity * 0.5)));
+            
+            for (let i = 0; i < data.length; i += 4) {
+                // Quantize colors
+                for (let c = 0; c < 3; c++) {
+                    const color = data[i + c];
+                    const quantized = Math.floor(color / (256 / paletteSize)) * (256 / paletteSize);
+                    data[i + c] = quantized;
+                }
+                
+                // Increase saturation
+                const avg = (data[i] + data[i + 1] + data[i + 2]) / 3;
+                data[i] = avg + (data[i] - avg) * (1 + intensity * 0.3);
+                data[i + 1] = avg + (data[i + 1] - avg) * (1 + intensity * 0.3);
+                data[i + 2] = avg + (data[i + 2] - avg) * (1 + intensity * 0.3);
+            }
+        }
+
+        function applyCyberpunkEffect(data, width, height, intensity) {
+            for (let i = 0; i < data.length; i += 4) {
+                // Increase blue and red
+                data[i] = Math.min(255, data[i] * (1 + intensity * 0.4));
+                data[i + 2] = Math.min(255, data[i + 2] * (1 + intensity * 0.6));
+                
+                // Decrease green
+                data[i + 1] = Math.max(0, data[i + 1] * (1 - intensity * 0.2));
+                
+                // Increase contrast
+                const avg = (data[i] + data[i + 1] + data[i + 2]) / 3;
+                data[i] = avg + (data[i] - avg) * (1 + intensity * 0.5);
+                data[i + 1] = avg + (data[i + 1] - avg) * (1 + intensity * 0.5);
+                data[i + 2] = avg + (data[i + 2] - avg) * (1 + intensity * 0.5);
+            }
+        }
+
+        function applyVintageEffect(data, width, height, intensity) {
+            for (let i = 0; i < data.length; i += 4) {
+                // Sepia tone
+                const r = data[i];
+                const g = data[i + 1];
+                const b = data[i + 2];
+                
+                data[i] = Math.min(255, (r * 0.393 + g * 0.769 + b * 0.189));
+                data[i + 1] = Math.min(255, (r * 0.349 + g * 0.686 + b * 0.168));
+                data[i + 2] = Math.min(255, (r * 0.272 + g * 0.534 + b * 0.131));
+                
+                // Add vignette
+                const x = (i / 4) % width;
+                const centerX = width / 2;
+                const distance = Math.abs(x - centerX) / centerX;
+                const vignette = 1 - distance * intensity * 0.7;
+                
+                data[i] *= vignette;
+                data[i + 1] *= vignette;
+                data[i + 2] *= vignette;
+                
+                // Add noise
+                const noise = (Math.random() - 0.5) * 20 * intensity;
+                data[i] = Math.max(0, Math.min(255, data[i] + noise));
+                data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise));
+                data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + noise));
+            }
+        }
+
+        function applyOilEffect(data, width, height, intensity) {
+            const radius = Math.floor(1 + intensity * 2);
+            const tempData = new Uint8ClampedArray(data);
+            
+            for (let y = radius; y < height - radius; y++) {
+                for (let x = radius; x < width - radius; x++) {
+                    for (let c = 0; c < 3; c++) {
+                        let sum = 0;
+                        let count = 0;
+                        
+                        for (let dy = -radius; dy <= radius; dy++) {
+                            for (let dx = -radius; dx <= radius; dx++) {
+                                const idx = ((y + dy) * width + (x + dx)) * 4 + c;
+                                sum += tempData[idx];
+                                count++;
+                            }
+                        }
+                        
+                        const idx = (y * width + x) * 4 + c;
+                        data[idx] = sum / count;
+                    }
+                }
+            }
+            
+            // Increase saturation
+            for (let i = 0; i < data.length; i += 4) {
+                data[i] = Math.min(255, data[i] * (1 + intensity * 0.3));
+                data[i + 1] = Math.min(255, data[i + 1] * (1 + intensity * 0.3));
+                data[i + 2] = Math.min(255, data[i + 2] * (1 + intensity * 0.3));
+            }
+        }
+
+        function applyGrayscaleEffect(data) {
+            for (let i = 0; i < data.length; i += 4) {
+                const avg = (data[i] + data[i + 1] + data[i + 2]) / 3;
+                data[i] = avg;
+                data[i + 1] = avg;
+                data[i + 2] = avg;
+            }
+        }
+
+        function applyEnhanceEffect(data, width, height, intensity) {
+            // Simple sharpening
+            const tempData = new Uint8ClampedArray(data);
+            
+            for (let i = 0; i < data.length; i += 4) {
+                if (i > width * 4 && i < data.length - width * 4) {
+                    for (let c = 0; c < 3; c++) {
+                        const idx = i + c;
+                        const val = tempData[idx] * 2 - 
+                                  (tempData[idx - 4] + tempData[idx + 4] + 
+                                   tempData[idx - width * 4] + tempData[idx + width * 4]) / 4;
+                        data[idx] = Math.max(0, Math.min(255, val));
+                    }
+                }
+            }
+            
+            // Increase saturation
+            for (let i = 0; i < data.length; i += 4) {
+                data[i] = Math.min(255, data[i] * (1 + intensity * 0.1));
+                data[i + 1] = Math.min(255, data[i + 1] * (1 + intensity * 0.1));
+                data[i + 2] = Math.min(255, data[i + 2] * (1 + intensity * 0.1));
+            }
+        }
+
+        function applyBrightnessContrast(data, brightness, contrast) {
+            for (let i = 0; i < data.length; i += 4) {
+                // Apply brightness
+                data[i] = Math.min(255, data[i] * brightness);
+                data[i + 1] = Math.min(255, data[i + 1] * brightness);
+                data[i + 2] = Math.min(255, data[i + 2] * brightness);
+                
+                // Apply contrast
+                const avg = (data[i] + data[i + 1] + data[i + 2]) / 3;
+                data[i] = avg + (data[i] - avg) * contrast;
+                data[i + 1] = avg + (data[i + 1] - avg) * contrast;
+                data[i + 2] = avg + (data[i + 2] - avg) * contrast;
+            }
+        }
+
+        function getIntensityLevel(intensity) {
+            if (intensity < 0.3) return "Light";
+            if (intensity < 0.6) return "Medium";
+            if (intensity < 0.8) return "Strong";
+            return "Very Strong";
+        }
+
+        // Download button
+        downloadBtn.addEventListener('click', () => {
+            if (!currentTransformation) return;
+            
+            const link = document.createElement('a');
+            link.href = currentTransformation.url;
+            link.download = `imgnexa-${currentTransformation.preset}-${Date.now()}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showNotification('Image downloaded successfully!', 'success');
+        });
+
+        // Share button
+        shareBtn.addEventListener('click', async () => {
+            if (!currentTransformation) return;
+            
+            try {
+                if (navigator.share) {
+                    const response = await fetch(currentTransformation.url);
+                    const blob = await response.blob();
+                    const file = new File([blob], 'imgnexa-transformed.png', { type: 'image/png' });
+                    
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            title: 'My AI Transformed Image',
+                            text: `Created with ImgNexa: ${currentTransformation.effect}`,
+                            files: [file]
+                        });
+                        showNotification('Image shared successfully!', 'success');
+                    } else {
+                        fallbackShare();
+                    }
+                } else {
+                    fallbackShare();
+                }
+            } catch (error) {
+                console.error('Error sharing:', error);
+                fallbackShare();
+            }
+            
+            function fallbackShare() {
+                navigator.clipboard.writeText('Check out my AI-transformed image from ImgNexa! ' + window.location.href)
+                    .then(() => showNotification('Link copied to clipboard!', 'success'))
+                    .catch(err => {
+                        console.error('Failed to copy:', err);
+                        showNotification('Failed to copy link.', 'error');
+                    });
+            }
+        });
+
+        // Compare button
+        compareBtn.addEventListener('click', () => {
+            if (!originalImageUrl || !currentTransformation) {
+                showNotification('Please transform an image first', 'error');
+                return;
+            }
+            
+            compareOriginal.src = originalImageUrl;
+            compareTransformed.src = currentTransformation.url;
+            compareModal.style.display = 'flex';
+        });
+
+        closeCompare.addEventListener('click', () => {
+            compareModal.style.display = 'none';
+        });
+
+        // Mobile menu
+        mobileMenuBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const section = btn.getAttribute('data-section');
+                
+                // Update active button
+                mobileMenuBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Scroll to section
+                if (section === 'upload') {
+                    document.querySelector('.upload-section').scrollIntoView({ behavior: 'smooth' });
+                } else if (section === 'transform') {
+                    document.querySelector('.style-presets').scrollIntoView({ behavior: 'smooth' });
+                } else if (section === 'result') {
+                    document.querySelector('.result-section').scrollIntoView({ behavior: 'smooth' });
+                } else if (section === 'settings') {
+                    document.querySelector('.transformation-controls').scrollIntoView({ behavior: 'smooth' });
+                }
+                
+                showNotification(`Showing ${section} section`, 'info');
+            });
+        });
+
+        // Reset button
+        resetBtn.addEventListener('click', () => {
+            // Reset all inputs
+            imageInput.value = '';
+            promptInput.value = '';
+            
+            // Hide previews
+            imagePreview.style.display = 'none';
+            resultImage.style.display = 'none';
+            resultPlaceholder.style.display = 'block';
+            transformationInfo.style.display = 'none';
+            fileInfo.style.display = 'none';
+            historyPanel.classList.remove('active');
+            showHistoryBtn.innerHTML = '<i class="fas fa-history"></i> History';
+            
+            // Reset sliders
+            intensitySlider.value = 50;
+            brightnessSlider.value = 100;
+            contrastSlider.value = 100;
+            intensityValue.textContent = '50%';
+            brightnessValue.textContent = '100%';
+            contrastValue.textContent = '100%';
+            
+            // Reset presets
+            presetCards.forEach(c => c.classList.remove('active'));
+            document.querySelector('[data-preset="enhance"]').classList.add('active');
+            currentPreset = 'enhance';
+            
+            // Disable buttons
+            transformBtn.disabled = true;
+            downloadBtn.disabled = true;
+            shareBtn.disabled = true;
+            
+            // Reset state
+            originalImage = null;
+            originalImageUrl = null;
+            currentTransformation = null;
+            
+            showNotification('All inputs reset successfully', 'success');
+        });
+
+        // Initialize
+        transformBtn.disabled = true;
+        downloadBtn.disabled = true;
+        shareBtn.disabled = true;
+
+        // Show welcome notification
+        setTimeout(() => {
+            showNotification('Welcome to ImgNexa! Upload an image to get started.', 'info');
+        }, 1000);
+    </script>
+</body>
+</html>
